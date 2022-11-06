@@ -1,4 +1,4 @@
-# Gaswap Doc
+# Gaswap Design Doc
 
 ## **About Gaswap**
 
@@ -42,7 +42,7 @@ Similar to MEV-Bot, MMs are groups of heavy onchain users. Gaswap significantly 
 
 For Miner and Stake Validator, block reward has a time value. From EIP1559 to PoS, block reward has been becoming less and less. And in the absence of fully hedging solutions, Miners and Stake Validators are exposed to greater network activity risk and asset price risk.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8f9180a7-0f91-4519-9d35-8bf22d558a8f/Untitled.png)
+<img width="621" alt="image" src="https://user-images.githubusercontent.com/73632728/200188330-534f4029-a38e-4c51-9172-4c31d2ddd978.png">
 
 ### Speculator:
 
@@ -80,7 +80,7 @@ Every moment there are numerous proposed blocks existing in this “Schrödinger
 
 Since the size of a block is capped, there is a limited number of transactions that can go through at a given time, **thereby giving blockspace an implicit time-value**. A transaction that stays unconfirmed for too long may be subject to market volatility, or get frontrun by arbitrage bots. The fee users pay to purchase blockspace, reflects their willingness to bid for its spacetime. The blockspace market connects the miners and users together.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e633e171-95de-4068-9116-4ec98b876032/Untitled.png)
+<img width="596" alt="image" src="https://user-images.githubusercontent.com/73632728/200188352-cf8d13e0-057a-437c-84aa-4c931ede5e4b.png">
 
 Primitive forms of financial instruments for blockspace already exist today; hashrate indices, gas tokens, and staking derivatives are all variations of attempts at building consensus capital markets. For example, [[Alkimiya](https://alkimiya.io/)](https://alkimiya.io/) is building a Avalanche-based consensus capital market that mirrors the energy swaps found in traditional commodity markets, making the economics of the blockspace accessible to all users. Another example was the [[CHI token](https://blog.1inch.io/1inch-introduces-chi-gastoken-d0bd5bb0f92b)](https://blog.1inch.io/1inch-introduces-chi-gastoken-d0bd5bb0f92b) launched by 1inch, leveraging [[Ethereum storage refund](https://ethereum.github.io/yellowpaper/paper.pdf)](https://ethereum.github.io/yellowpaper/paper.pdf) to tokenize gas which had failed after EIP-1559 implementation.
 
@@ -102,7 +102,7 @@ Gaspool is a permissionless pool powered by APMM and deep learning algorithm, wh
 
 Today, the gas market is characterized by high volatility, lack of regularity, and likely to be manipulated. As the gas price of each block has its own distribution, it is extremely difficult to build a market for intertemporal gas trading. Thanks to deep learning algorithms, Gaswap is able to predict gas price of the next block and further adapt to and optimize this high volatility market through APMM.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c4b49098-d740-4a0f-aeaa-e75effd0e13e/Untitled.png)
+<img width="620" alt="image" src="https://user-images.githubusercontent.com/73632728/200188370-ca625a61-9612-42fa-b87f-8dc9aa842939.png">
 
 ## Product feature
 
@@ -137,7 +137,7 @@ We observe two characteristics from the market.
 1. Most of the liquidity is concentrated around the mid-market price, i.e., the price changes non-linearly with respect to the inventory.
 2. There should be liquidity even if the price deviates far from the mid-market price, but it will be very scarce We therefore introduce a nonlinear term for the price curve to make the depth distribution more consistent with the market and more flexible.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ba208377-6cb1-4397-97ef-12db16431e47/Untitled.png)
+<img width="532" alt="image" src="https://user-images.githubusercontent.com/73632728/200188429-d9d23a93-c1b1-40fb-bf84-cf915cebdc18.png">
 
 Source: [https://docs.dodoex.io/english/dodo-academy/pmm-overview/details-about-pmm](https://docs.dodoex.io/english/dodo-academy/pmm-overview/details-about-pmm)
 
@@ -151,15 +151,15 @@ What the APMM algorithm needs to achieve is to change the liquidity distribution
 
 When the tracking price drops sharply, the right-side liquidity is pretty thin and the left-side liquidity is more concentrated. At this time, the right-side slippage is high. As a buyer, the price change is large, and the transaction volume near this price will be relatively small. This makes it impossible for arbitrageurs and speculators to take advantage of market volatility to buy at low prices. The transactions concluded in this case are more of a bilateral buying and selling behavior of immediate transactions. Since the right-side liquidity distribution is extremely deviated from the tracking price, there will be less user interactions with the pool, which naturally protects LPs and reduces impermanent loss.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1299f344-2e75-45f1-99a3-32c1ac74b48c/Untitled.png)
+<img width="534" alt="image" src="https://user-images.githubusercontent.com/73632728/200188444-0f562197-90ef-4854-9dd1-5b343db651b9.png">
 
 Similarly, when tracking price soars, the left-side liquidity is thin and the right-side liquidity is more concentrated which leads to asymmetric liquidity distribution.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9b93ee84-8307-4496-8b5e-0061f95750e5/Untitled.png)
+<img width="510" alt="image" src="https://user-images.githubusercontent.com/73632728/200188454-6df611f9-afff-4242-a001-ade426d49297.png">
 
 However, when drastic price changes are transformed into a trend, the entire liquidity will gradually concentrate towards the tracking price. APMM will then monitor a continuous series of tracking prices, and when price fluctuations tend to be smoothed, former asymmetric liquidity will slowly convert to a more symmetric liquidity distribution.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/27eb886d-4b38-4736-a136-5851a8f36551/Untitled.png)
+<img width="543" alt="image" src="https://user-images.githubusercontent.com/73632728/200188460-8fa30cce-b13c-4ffc-9407-3cf6fb403751.png">
 
 ### APMM-driven Gaspool
 
@@ -167,7 +167,7 @@ Gaswap leverages deep learning algorithms and mempool monitoring to predict the 
 
 ## Business Model
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/439f5094-4ab0-45c8-a653-295b8c1f873e/Untitled.png)
+<img width="524" alt="image" src="https://user-images.githubusercontent.com/73632728/200188472-80c326a1-5546-448b-a034-bb8ab1c11522.png">
 
 The entire business model is shown above. The revenue lies in the transaction fees and the seigniorages.
 
